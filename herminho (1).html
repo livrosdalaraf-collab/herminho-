@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171126">
+<title>Herminho | Oráculo da Sorte</title>
+<style>
+:root{--bg:#100d1b;--panel:#211a31;--panel2:#2b2140;--gold:#f6c85f;--gold2:#ffe7a0;--ink:#fff8e9;--muted:#c4b8d5;--pink:#ef9bc6;--line:#514365;--green:#9cdda9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% -10%,#49345f 0,#20172e 38%,#100d1b 78%);background-attachment:fixed}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{width:min(1120px,94%);margin:auto;padding:24px 0 54px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:27px;background:#30243e;box-shadow:0 0 24px #f6c85f22}
+h1{font-size:clamp(27px,5vw,42px);margin:0;letter-spacing:1px;color:var(--gold2)}.subtitle{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.balance{background:#2a2039;border:1px solid #927342;border-radius:14px;padding:10px 15px;text-align:right;min-width:135px}.balance small{display:block;color:var(--muted);font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}.balance strong{font-size:22px;color:var(--gold2)}
+.notice{background:#ffffff0a;border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:var(--muted);font:13px/1.5 Arial,sans-serif;margin-bottom:20px}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(145deg,#2b2140,#1b1628);border:1px solid #58486d;border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003}
+.panel h2{margin:0 0 7px;color:var(--gold2);font-size:24px}.lead{font:13px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 18px}
+.machine{border:2px solid #b68b42;border-radius:18px;padding:18px;background:linear-gradient(135deg,#49304d,#241a36 60%,#382746);box-shadow:inset 0 0 25px #0005}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reel{height:112px;border-radius:13px;background:linear-gradient(#fff8e9,#f0d9a7);color:#281d35;display:grid;place-items:center;font-size:clamp(42px,8vw,65px);border:3px solid #d5ad60;box-shadow:inset 0 0 12px #8b653a55;transition:transform .15s}
+.reel.bump{transform:translateY(-5px) scale(1.03)}
+.spin{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#f0bd4d,#ffe49a);color:#38233c;font-weight:bold;font-size:17px;box-shadow:0 5px 0 #a9782c}
+.spin:disabled{opacity:.6;cursor:wait}
+.result{min-height:55px;margin-top:15px;text-align:center;font: bold 15px/1.45 Arial,sans-serif;color:var(--gold2)}.result.win{color:var(--green)}.result.lose{color:#ffd0dd}
+.animal-key{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.animal{background:#ffffff08;border:1px solid #ffffff12;border-radius:10px;padding:8px;text-align:center;font:11px Arial,sans-serif;color:var(--muted)}.animal b{display:block;font-size:23px;margin-bottom:4px}
+.shop-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 12px}.shop-head h2{margin:0}.shop-list{display:grid;gap:9px}
+.item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #514365;border-radius:12px;background:#ffffff08}
+.item-icon{width:38px;height:38px;display:grid;place-items:center;background:#392d4c;border-radius:10px;font-size:21px;flex-shrink:0}
+.item-info{flex:1;min-width:0}.item-info b{display:block;font-size:14px}.item-info small{display:block;color:var(--muted);font:11px Arial,sans-serif;margin-top:3px}
+.buy{border:1px solid #a9874c;border-radius:9px;background:#3b2e43;color:var(--gold2);padding:8px 9px;font: bold 12px Arial,sans-serif;white-space:nowrap}.buy:disabled{opacity:.35;cursor:not-allowed}
+.section-title{margin:22px 0 10px;color:var(--gold2);font-size:19px}.inventory{font:13px/1.6 Arial,sans-serif;color:var(--muted);min-height:24px}.inventory ul{padding-left:19px;margin:6px 0}
+.profile{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font:12px Arial,sans-serif;color:var(--muted)}.profile strong{color:var(--ink)}
+footer{text-align:center;color:#9c8eae;font:11px Arial,sans-serif;margin-top:24px}
+.modal{position:fixed;inset:0;background:#090711dd;display:grid;place-items:center;padding:18px;z-index:5}.modal.hidden{display:none}.dialog{width:min(440px,100%);background:linear-gradient(145deg,#302342,#1a1426);border:1px solid #b58b4b;border-radius:20px;padding:25px;box-shadow:0 20px 80px #0009}.dialog h2{color:var(--gold2);margin:0 0 8px}.dialog p{font:13px/1.5 Arial,sans-serif;color:var(--muted)}label{display:block;font:12px Arial,sans-serif;color:var(--gold2);margin:14px 0 6px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #665476;background:#171222;color:white;outline:none}.continue{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:var(--gold);color:#30203b;font-weight:bold}.error{color:#ffb8c7;font:12px Arial,sans-serif;min-height:16px;margin-top:8px}
+@media(max-width:760px){main{grid-template-columns:1fr}.wrap{padding-top:16px}.panel{padding:17px}.animal-key{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="brand-mark">☼</div><div><h1>herminho</h1><div class="subtitle">O pequeno oráculo do Olimpo</div></div></div>
+ <div class="balance"><small>Sua carteira</small><strong><span id="balance">0</span> 🪙</strong></div>
+</header>
+<div class="notice">✨ Um joguinho de sorte totalmente fictício: não existe aposta, depósito ou dinheiro real. Cada rodada é gratuita. Ganhe dracmas de ouro e troque por mimos do Acampamento Meio-Sangue!</div>
+<main>
+<section class="panel">
+ <h2>🐾 Giro dos animais divinos</h2>
+ <p class="lead">Chame a sorte dos deuses! Aperte o botão para revelar os três símbolos. Você tem 1 chance em 3 de ganhar entre 1 e 10 dracmas.</p>
+ <div class="machine">
+  <div class="reels" aria-label="Símbolos sorteados">
+   <div class="reel" id="r1">🦉</div><div class="reel" id="r2">🐬</div><div class="reel" id="r3">🦅</div>
+  </div>
+  <button class="spin" id="spin">GIRAR GRATUITAMENTE ✨</button>
+  <div class="result" id="result" aria-live="polite">Os deuses estão observando...</div>
+ </div>
+ <div class="animal-key">
+  <div class="animal"><b>🦅</b>Zeus · águia</div><div class="animal"><b>🐬</b>Poseidon · golfinho</div><div class="animal"><b>🐗</b>Ares · javali</div>
+  <div class="animal"><b>🦉</b>Atena · coruja</div><div class="animal"><b>🦌</b>Ártemis · cervo</div><div class="animal"><b>🦚</b>Hera/Íris · pavão</div>
+  <div class="animal"><b>🐎</b>Hermes · cavalo</div><div class="animal"><b>🐈‍⬛</b>Hécate · gato</div><div class="animal"><b>🦋</b>Hipnos · borboleta</div>
+ </div>
+ <div class="profile"><span>Viajante: <strong id="playerName">visitante</strong></span><span id="playerCabin">Seu chalé</span></div>
+</section>
+<aside class="panel">
+ <div class="shop-head"><h2>🏛️ Loja do Acampamento</h2></div>
+ <p class="lead">Troque suas dracmas por presentes divinos.</p>
+ <div class="shop-list" id="shop"></div>
+ <h3 class="section-title">🎒 Sua mochila</h3>
+ <div class="inventory" id="inventory">Ainda não comprou nada.</div>
+</aside>
+</main>
+<footer>Feito para diversão no Acampamento Meio-Sangue · Nenhuma moeda real é utilizada.</footer>
+</div>
+<div class="modal" id="welcome">
+ <form class="dialog" id="profileForm">
+  <h2>Boas-vindas ao Herminho!</h2>
+  <p>Antes de entrar no Acampamento, conte como devemos chamar você.</p>
+  <label for="nickname">Seu apelido</label><input id="nickname" maxlength="20" placeholder="Ex.: Percy" required>
+  <label for="cabin">Escolha seu chalé</label>
+  <select id="cabin" required>
+   <option value="">Selecione seu chalé...</option>
+   <option>Chalé 1 – Zeus</option><option>Chalé 3 – Poseidon</option><option>Chalé 4 – Deméter</option><option>Chalé 5 – Ares</option><option>Chalé 6 – Atena</option><option>Chalé 7 – Apolo</option><option>Chalé 8 – Ártemis</option><option>Chalé 9 – Hefesto</option><option>Chalé 10 – Afrodite</option><option>Chalé 11 – Hermes</option><option>Chalé 12 – Dionísio</option><option>Chalé 13 – Hades</option><option>Chalé 14 – Íris</option><option>Chalé 15 – Hipnos</option><option>Chalé 16 – Nêmesis</option><option>Chalé 17 – Nice</option><option>Chalé 18 – Hebe</option><option>Chalé 19 – Tique</option><option>Chalé 20 – Hécate</option>
+  </select>
+  <div class="error" id="formError"></div><button class="continue" type="submit">CONTINUAR PARA O OLIMPO →</button>
+ </form>
+</div>
+<script>
+const animals=["🦅","🐬","🐗","🦉","🦌","🦚","🐎","🐈‍⬛","🦋","🐍","🐏","🦢","🦊","🐕‍🦺","🐂"];
+const products=[
+ ["🧁","Cupcakes sem glúten de Íris",1],["🌈","Mensagem de Íris",1],["✉️","Carta ou encomenda de Hermes",1],
+ ["🔮","Profecia de Apolo",5],["🦉","Conselho de Atena",5],["🌿","Plantas de Deméter",1],
+ ["🏹","Arco e flecha (Apolo/Ártemis)",3],["💄","Maquiagem de Afrodite",1],["💗","Poção do amor",3],
+ ["⚒️","Arma de Hefesto",3],["👟","Tênis de Hermes",3],["🌙","Sonhos bons de Hipnos",1],
+ ["🥠","Biscoitos da sorte de Tique",1],["📖","Livro de magia de Hécate",5]
+];
+let balance=0,inventory=[],busy=false;
+const $=id=>document.getElementById(id);
+function render(){
+ $("balance").textContent=balance;
+ $("shop").innerHTML="";
+ products.forEach((p,i)=>{
+  const row=document.createElement("div");row.className="item";
+  row.innerHTML=`<div class="item-icon">${p[0]}</div><div class="item-info"><b>${p[1]}</b><small>${p[2]} ${p[2]===1?"dracma":"dracmas"} de ouro</small></div>`;
+  const btn=document.createElement("button");btn.className="buy";btn.textContent="Comprar";btn.disabled=balance<p[2];btn.addEventListener("click",()=>buy(i));row.appendChild(btn);$("shop").appendChild(row);
+ });
+ if(inventory.length){const ul=document.createElement("ul");inventory.forEach(name=>{const li=document.createElement("li");li.textContent=name;ul.appendChild(li)});$("inventory").replaceChildren(ul)}
+ else $("inventory").textContent="Ainda não comprou nada.";
+}
+function buy(i){const p=products[i];if(balance<p[2])return;balance-=p[2];inventory.push(p[1]);render();$("result").className="result win";$("result").textContent=`Compra realizada! ${p[1]} foi para sua mochila. 🎁`}
+$("spin").addEventListener("click",()=>{
+ if(busy)return;busy=true;$("spin").disabled=true;$("result").className="result";$("result").textContent="Os símbolos estão girando...";
+ let count=0;const timer=setInterval(()=>{
+  ["r1","r2","r3"].forEach(id=>$(id).textContent=animals[Math.floor(Math.random()*animals.length)]);
+  count++;
+  if(count>=9){clearInterval(timer);const won=Math.random()<1/3;
+   if(won){const prize=Math.floor(Math.random()*10)+1;balance+=prize;$("result").className="result win";$("result").textContent=`✨ A sorte sorriu! Você ganhou ${prize} ${prize===1?"dracma":"dracmas"} de ouro!`}
+   else{$("result").className="result lose";$("result").textContent="A rodada não trouxe dracmas... acho que você precisa de mais néctar e ambrosia"}
+   render();busy=false;$("spin").disabled=false;
+  }
+ },105);
+});
+$("profileForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=$("nickname").value.trim(),cabin=$("cabin").value;
+ if(!name||!cabin){$("formError").textContent="Preencha seu apelido e escolha um chalé.";return}
+ $("playerName").textContent=name;$("playerCabin").textContent=cabin;$("welcome").classList.add("hidden");
+});
+render();
+</script>
+</body>
+</html>
